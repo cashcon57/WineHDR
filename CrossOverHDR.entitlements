@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Sandbox disabled: required for SCStream to capture other apps' windows -->
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+
+    <!-- Required for accessibility-based window position tracking -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+
+    <!-- Required for SCStream on macOS 14+ -->
+    <key>com.apple.developer.screen-capture.enabled</key>
+    <true/>
+</dict>
+</plist>
