@@ -8,7 +8,7 @@ class SettingsWindowController: NSWindowController {
         let hostingController = NSHostingController(rootView: settingsView)
 
         let window = NSWindow(contentViewController: hostingController)
-        window.title = "CrossOver HDR Settings"
+        window.title = "WineHDR Settings"
         window.styleMask = [.titled, .closable, .miniaturizable]
         window.setContentSize(NSSize(width: 480, height: 460))
         window.center()

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @StateObject private var settings = SettingsModel()
+    @ObservedObject var settings = SettingsModel.shared
 
     var body: some View {
         TabView {
@@ -14,7 +14,7 @@ struct SettingsView: View {
             AboutTab()
                 .tabItem { Label("About", systemImage: "info.circle") }
         }
-        .frame(width: 480, height: 420)
+        .frame(width: 480, height: 520)
         .padding()
     }
 }
@@ -95,6 +95,71 @@ struct ShaderSettingsTab: View {
                 }
             }
 
+            Section("Debanding") {
+                Toggle("Deband Filter", isOn: $settings.enableDebanding)
+                    .help("Smooths 8-bit quantization staircase gradients before HDR expansion amplifies them. Essential for compressed video (YouTube, in-game cutscenes).")
+
+                if settings.enableDebanding {
+                    LabeledSlider(
+                        label: "Threshold",
+                        value: $settings.debandThreshold,
+                        range: 0.005...0.15,
+                        hint: "Max luminance difference to treat as same band. Higher = more aggressive smoothing."
+                    )
+
+                    HStack {
+                        Text("Radius")
+                        Spacer()
+                        Stepper("\(settings.debandRadius)px", value: $settings.debandRadius, in: 1...16)
+                    }
+                    Text("How far to sample for band detection. Larger = catches wider bands but costs more.")
+                        .font(.caption2)
+                        .foregroundColor(.secondary.opacity(0.6))
+
+                    LabeledSlider(
+                        label: "Grain",
+                        value: $settings.debandGrain,
+                        range: 0.0...0.1,
+                        hint: "Noise added after debanding to prevent re-quantization. 0 = no grain."
+                    )
+                }
+            }
+
+            Section("Dithering") {
+                Toggle("Post-Expansion Dithering", isOn: $settings.enableDithering)
+                    .help("Adds noise after HDR expansion to mask residual banding from stretched 8-bit steps.")
+
+                if settings.enableDithering {
+                    LabeledSlider(
+                        label: "Strength",
+                        value: $settings.ditheringStrength,
+                        range: 0.5...4.0,
+                        hint: "Dithering amplitude multiplier. Higher = more noise, less banding. 1.5 is default."
+                    )
+                }
+            }
+
+            Section("UI Protection") {
+                Toggle("UI Protection", isOn: $settings.enableUIProtection)
+                    .help("Suppresses HDR expansion on flat bright regions like menus and HUDs.")
+
+                if settings.enableUIProtection {
+                    LabeledSlider(
+                        label: "UI Brightness Threshold",
+                        value: $settings.uiBrightnessThreshold,
+                        range: 0.5...1.0,
+                        hint: "Pixels above this luminance in flat regions are protected from expansion."
+                    )
+
+                    LabeledSlider(
+                        label: "UI Variance Threshold",
+                        value: $settings.uiVarianceThreshold,
+                        range: 0.0...0.02,
+                        hint: "Neighbourhood variance below this value = flat region (menu/HUD)."
+                    )
+                }
+            }
+
             HStack {
                 Spacer()
                 Button("Reset to Defaults") {
@@ -165,15 +230,15 @@ struct AboutTab: View {
                 .font(.system(size: 48))
                 .foregroundColor(.accentColor)
 
-            Text("CrossOver HDR")
+            Text("WineHDR")
                 .font(.title)
                 .fontWeight(.semibold)
 
-            Text("Version 1.0")
+            Text("Version 1.1")
                 .font(.caption)
                 .foregroundColor(.secondary)
 
-            Text("Real-time SDR → HDR luminance expansion for CrossOver, Whisky, and Wine game windows on Apple XDR displays.")
+            Text("Real-time SDR → HDR luminance expansion for any window on Apple XDR displays.")
                 .font(.body)
                 .multilineTextAlignment(.center)
                 .foregroundColor(.secondary)
@@ -183,7 +248,7 @@ struct AboutTab: View {
 
             Text("Uses ScreenCaptureKit + Metal compute shaders.\nNo hooks, no injection, no private APIs.")
                 .font(.caption2)
-                .foregroundColor(.tertiary)
+                .foregroundColor(.secondary.opacity(0.6))
                 .multilineTextAlignment(.center)
 
             Spacer()
@@ -213,7 +278,7 @@ struct LabeledSlider: View {
             Slider(value: $value, in: range)
             Text(hint)
                 .font(.caption2)
-                .foregroundColor(.tertiary)
+                .foregroundColor(.secondary.opacity(0.6))
         }
     }
 }

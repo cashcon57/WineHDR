@@ -1,0 +1,43 @@
+name: WineHDR
+options:
+  bundleIdPrefix: com.winehdr
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "15.0"
+  generateEmptyDirectories: false
+  disabledValidations:
+    - missingConfigFiles
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    SWIFT_OBJC_BRIDGING_HEADER: WineHDR-Bridging-Header.h
+    CODE_SIGN_IDENTITY: "Developer ID Application: Clayton Conway (MUQ3H79Y4N)"
+    CODE_SIGN_STYLE: Manual
+    PRODUCT_BUNDLE_IDENTIFIER: com.winehdr.WineHDR
+    PRODUCT_NAME: WineHDR
+    INFOPLIST_FILE: WineHDR/App/Info.plist
+    CODE_SIGN_ENTITLEMENTS: WineHDR.entitlements
+    MTL_HEADER_SEARCH_PATHS: "$(SRCROOT)/WineHDR/Shader"
+    METAL_LIBRARY_OUTPUT_DIR: "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)"
+
+targets:
+  WineHDR:
+    type: application
+    platform: macOS
+    sources:
+      - path: WineHDR
+        type: group
+      - path: WineHDR-Bridging-Header.h
+        type: file
+        buildPhase: none
+    settings:
+      base:
+        INFOPLIST_FILE: WineHDR/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: WineHDR.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: WineHDR-Bridging-Header.h
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+    entitlements:
+      path: WineHDR.entitlements

@@ -1,5 +1,5 @@
 // CaptureOutputHandler.swift
-// CrossOverHDR
+// WineHDR
 //
 // This is intentionally thin. The frameHandler closure in CaptureSession
 // bridges directly to OverlayWindowController.present(texture:commandBuffer:).

@@ -1,0 +1,423 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		11BD18901BE7F4A995AF2A58 /* DisplayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80F6D4C648BA5D706E7BCA79 /* DisplayInfo.swift */; };
+		3A67F78046FB53AB00ED2E64 /* WindowTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5ED53A51A2AA1347720BC13 /* WindowTracker.swift */; };
+		460B7E121E4FD05B727FCEA2 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE9B042AC04C33DC839DDC80 /* SettingsModel.swift */; };
+		5C6DEC4FB24D0685FEE91154 /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C54167234DAF63DC352D786C /* MenuBarController.swift */; };
+		673B6EF2C4DC9A99C57F9439 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EA108F44206B4058C41F13E /* SettingsWindowController.swift */; };
+		6D938C42BA03A1D43EBC1BA9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18A0D535F71F84EF52E46E48 /* AppDelegate.swift */; };
+		80FBB8C75D5A104661EAA85C /* GlobalHotkey.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3ACFE9A18B590224C34E508 /* GlobalHotkey.swift */; };
+		856707C3E89AC31FAC1BB6A2 /* WineHDRApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32DBDD5524B2A5FA99B3B37 /* WineHDRApp.swift */; };
+		8A227FB3D76A1D954D9C7988 /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87E1BCEDC2B2EB758C804E1 /* OverlayWindowController.swift */; };
+		8A9AA0C931B9315F23FE634D /* CaptureOutputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274DAA3D47D1FE827415B048 /* CaptureOutputHandler.swift */; };
+		A144D6BE7E5B1C773B8976EB /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F96986166089D590140441CF /* MenuBarView.swift */; };
+		B004D4909312563083571530 /* OverlayPositionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99CB6A28B720D38FF56077CA /* OverlayPositionTracker.swift */; };
+		B4AE68EB853D0299635FD1AB /* MetalOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A69D4E74B299D1556DFDB519 /* MetalOverlayView.swift */; };
+		B9303A0FC17C69A679944EB2 /* HDRShaderPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF353754E966B8EA0BD181A /* HDRShaderPipeline.swift */; };
+		BA588BE7DF508EB30A31C24C /* WindowPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ACC2C0E953C6484AF0FA4FB /* WindowPicker.swift */; };
+		D06E75390889D7CC62CDBC2A /* HDRShader.metal in Sources */ = {isa = PBXBuildFile; fileRef = 10D8C4433D3E869C2481C41A /* HDRShader.metal */; };
+		E95B1B3D562F46F98B910F53 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9839898BB7B115A09E6F8776 /* SettingsView.swift */; };
+		F4F5A87BDAB80E194485F967 /* CaptureSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 778C22BE0023D14350AC7F31 /* CaptureSession.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		10D8C4433D3E869C2481C41A /* HDRShader.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = HDRShader.metal; sourceTree = "<group>"; };
+		18A0D535F71F84EF52E46E48 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		1D1B9C4582A0A605D8A63D6A /* WineHDR-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "WineHDR-Bridging-Header.h"; sourceTree = "<group>"; };
+		1EA108F44206B4058C41F13E /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		1FB8D800D509487B1B1E2E88 /* WineHDR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WineHDR.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		274DAA3D47D1FE827415B048 /* CaptureOutputHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureOutputHandler.swift; sourceTree = "<group>"; };
+		4ACC2C0E953C6484AF0FA4FB /* WindowPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowPicker.swift; sourceTree = "<group>"; };
+		778C22BE0023D14350AC7F31 /* CaptureSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureSession.swift; sourceTree = "<group>"; };
+		80F6D4C648BA5D706E7BCA79 /* DisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayInfo.swift; sourceTree = "<group>"; };
+		9839898BB7B115A09E6F8776 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		99CB6A28B720D38FF56077CA /* OverlayPositionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPositionTracker.swift; sourceTree = "<group>"; };
+		A3ACFE9A18B590224C34E508 /* GlobalHotkey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkey.swift; sourceTree = "<group>"; };
+		A69D4E74B299D1556DFDB519 /* MetalOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalOverlayView.swift; sourceTree = "<group>"; };
+		AE9B042AC04C33DC839DDC80 /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
+		B2720B76A23EB9981A33CD85 /* ShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShaderTypes.h; sourceTree = "<group>"; };
+		B87E1BCEDC2B2EB758C804E1 /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
+		C32DBDD5524B2A5FA99B3B37 /* WineHDRApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineHDRApp.swift; sourceTree = "<group>"; };
+		C54167234DAF63DC352D786C /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
+		DCF353754E966B8EA0BD181A /* HDRShaderPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HDRShaderPipeline.swift; sourceTree = "<group>"; };
+		F18F557ED103DD1994120ED2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F5ED53A51A2AA1347720BC13 /* WindowTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTracker.swift; sourceTree = "<group>"; };
+		F96986166089D590140441CF /* MenuBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		099F2BB8E01AFF3ABAD6A99B /* WineHDR */ = {
+			isa = PBXGroup;
+			children = (
+				DBB6F6932D71C84CE6905335 /* App */,
+				0C4BD6950DB32007428C54C8 /* Capture */,
+				F7FCD9D37A7698729D447D2B /* MenuBar */,
+				8EB2767BBAEF2627CDEA5A53 /* Overlay */,
+				19C20F0A22109112B8A8DB8D /* Settings */,
+				A912EDEB95FBA31CEAD0250A /* Shader */,
+				2181A55A3F53129F1E6A72F3 /* Utilities */,
+			);
+			path = WineHDR;
+			sourceTree = "<group>";
+		};
+		0C4BD6950DB32007428C54C8 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				274DAA3D47D1FE827415B048 /* CaptureOutputHandler.swift */,
+				778C22BE0023D14350AC7F31 /* CaptureSession.swift */,
+				4ACC2C0E953C6484AF0FA4FB /* WindowPicker.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		19C20F0A22109112B8A8DB8D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				AE9B042AC04C33DC839DDC80 /* SettingsModel.swift */,
+				9839898BB7B115A09E6F8776 /* SettingsView.swift */,
+				1EA108F44206B4058C41F13E /* SettingsWindowController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		2181A55A3F53129F1E6A72F3 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				80F6D4C648BA5D706E7BCA79 /* DisplayInfo.swift */,
+				A3ACFE9A18B590224C34E508 /* GlobalHotkey.swift */,
+				F5ED53A51A2AA1347720BC13 /* WindowTracker.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		8EB2767BBAEF2627CDEA5A53 /* Overlay */ = {
+			isa = PBXGroup;
+			children = (
+				DCF353754E966B8EA0BD181A /* HDRShaderPipeline.swift */,
+				A69D4E74B299D1556DFDB519 /* MetalOverlayView.swift */,
+				99CB6A28B720D38FF56077CA /* OverlayPositionTracker.swift */,
+				B87E1BCEDC2B2EB758C804E1 /* OverlayWindowController.swift */,
+			);
+			path = Overlay;
+			sourceTree = "<group>";
+		};
+		9C9DA5AF4D317CCFF1C784D1 = {
+			isa = PBXGroup;
+			children = (
+				1D1B9C4582A0A605D8A63D6A /* WineHDR-Bridging-Header.h */,
+				099F2BB8E01AFF3ABAD6A99B /* WineHDR */,
+				A16781D25EE772756CC88701 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A16781D25EE772756CC88701 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1FB8D800D509487B1B1E2E88 /* WineHDR.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A912EDEB95FBA31CEAD0250A /* Shader */ = {
+			isa = PBXGroup;
+			children = (
+				10D8C4433D3E869C2481C41A /* HDRShader.metal */,
+				B2720B76A23EB9981A33CD85 /* ShaderTypes.h */,
+			);
+			path = Shader;
+			sourceTree = "<group>";
+		};
+		DBB6F6932D71C84CE6905335 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				18A0D535F71F84EF52E46E48 /* AppDelegate.swift */,
+				F18F557ED103DD1994120ED2 /* Info.plist */,
+				C32DBDD5524B2A5FA99B3B37 /* WineHDRApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		F7FCD9D37A7698729D447D2B /* MenuBar */ = {
+			isa = PBXGroup;
+			children = (
+				C54167234DAF63DC352D786C /* MenuBarController.swift */,
+				F96986166089D590140441CF /* MenuBarView.swift */,
+			);
+			path = MenuBar;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3842DB6F5FEA0364C77CAC32 /* WineHDR */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 198546F0A3A41ACF352DA825 /* Build configuration list for PBXNativeTarget "WineHDR" */;
+			buildPhases = (
+				50FC211567C792709F2B030B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WineHDR;
+			packageProductDependencies = (
+			);
+			productName = WineHDR;
+			productReference = 1FB8D800D509487B1B1E2E88 /* WineHDR.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D1075CEC22957296A1E5E930 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					3842DB6F5FEA0364C77CAC32 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 3FD95EBFD5785DD637F8BE11 /* Build configuration list for PBXProject "WineHDR" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9C9DA5AF4D317CCFF1C784D1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3842DB6F5FEA0364C77CAC32 /* WineHDR */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		50FC211567C792709F2B030B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D938C42BA03A1D43EBC1BA9 /* AppDelegate.swift in Sources */,
+				8A9AA0C931B9315F23FE634D /* CaptureOutputHandler.swift in Sources */,
+				F4F5A87BDAB80E194485F967 /* CaptureSession.swift in Sources */,
+				11BD18901BE7F4A995AF2A58 /* DisplayInfo.swift in Sources */,
+				80FBB8C75D5A104661EAA85C /* GlobalHotkey.swift in Sources */,
+				D06E75390889D7CC62CDBC2A /* HDRShader.metal in Sources */,
+				B9303A0FC17C69A679944EB2 /* HDRShaderPipeline.swift in Sources */,
+				5C6DEC4FB24D0685FEE91154 /* MenuBarController.swift in Sources */,
+				A144D6BE7E5B1C773B8976EB /* MenuBarView.swift in Sources */,
+				B4AE68EB853D0299635FD1AB /* MetalOverlayView.swift in Sources */,
+				B004D4909312563083571530 /* OverlayPositionTracker.swift in Sources */,
+				8A227FB3D76A1D954D9C7988 /* OverlayWindowController.swift in Sources */,
+				460B7E121E4FD05B727FCEA2 /* SettingsModel.swift in Sources */,
+				E95B1B3D562F46F98B910F53 /* SettingsView.swift in Sources */,
+				673B6EF2C4DC9A99C57F9439 /* SettingsWindowController.swift in Sources */,
+				BA588BE7DF508EB30A31C24C /* WindowPicker.swift in Sources */,
+				3A67F78046FB53AB00ED2E64 /* WindowTracker.swift in Sources */,
+				856707C3E89AC31FAC1BB6A2 /* WineHDRApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5DF6DBB62417A58C27237E8B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WineHDR.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = WineHDR/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "WineHDR-Bridging-Header.h";
+			};
+			name = Debug;
+		};
+		A2A24A9C535DB19ACC304D60 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = WineHDR.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = WineHDR/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = "WineHDR-Bridging-Header.h";
+			};
+			name = Release;
+		};
+		DD348DEF013BEC8D667766C3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = WineHDR.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application: Clayton Conway (MUQ3H79Y4N)";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = WineHDR/App/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				METAL_LIBRARY_OUTPUT_DIR = "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				MTL_HEADER_SEARCH_PATHS = "$(SRCROOT)/WineHDR/Shader";
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.winehdr.WineHDR;
+				PRODUCT_NAME = WineHDR;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OBJC_BRIDGING_HEADER = "WineHDR-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		F90A9C2A46938E539F79B566 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = WineHDR.entitlements;
+				CODE_SIGN_IDENTITY = "Developer ID Application: Clayton Conway (MUQ3H79Y4N)";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				INFOPLIST_FILE = WineHDR/App/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				METAL_LIBRARY_OUTPUT_DIR = "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				MTL_HEADER_SEARCH_PATHS = "$(SRCROOT)/WineHDR/Shader";
+				PRODUCT_BUNDLE_IDENTIFIER = com.winehdr.WineHDR;
+				PRODUCT_NAME = WineHDR;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = "WineHDR-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		198546F0A3A41ACF352DA825 /* Build configuration list for PBXNativeTarget "WineHDR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5DF6DBB62417A58C27237E8B /* Debug */,
+				A2A24A9C535DB19ACC304D60 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3FD95EBFD5785DD637F8BE11 /* Build configuration list for PBXProject "WineHDR" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD348DEF013BEC8D667766C3 /* Debug */,
+				F90A9C2A46938E539F79B566 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D1075CEC22957296A1E5E930 /* Project object */;
+}

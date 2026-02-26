@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct CrossOverHDRApp: App {
+struct WineHDRApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
