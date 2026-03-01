@@ -20,6 +20,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         setupGlobalHotkey()
         // Do NOT call CGRequestScreenCaptureAccess() — ScreenCaptureKit handles permission naturally
         showPanel()
+        UpdateChecker.checkOnLaunch()
     }
 
     func applicationDidBecomeActive(_ notification: Notification) {
@@ -155,8 +156,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             defer: false
         )
         panel.title = "WineHDR"
-        // Above the HDR overlay (which is at statusWindow level = 25)
-        panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.statusWindow)) + 1)
+        // Above the HDR overlay (which is at CGShieldingWindowLevel)
+        panel.level = NSWindow.Level(rawValue: Int(CGShieldingWindowLevel()) + 1)
         panel.isFloatingPanel = true
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false

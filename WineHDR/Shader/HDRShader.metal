@@ -21,23 +21,27 @@ float smoothExpansion(float lum, float midThresh, float highThresh) {
     return mix(baseExpand, 1.0, highExpand * 0.6);
 }
 
-// Reinhard inverse: recovers pre-tonemapped value assuming Reinhard was applied
-float3 reinhardInverse(float3 color) {
-    float3 clamped = clamp(color, float3(0.0), float3(0.999));
+// Reinhard inverse (scalar): recovers pre-tonemapped luminance assuming Reinhard was applied
+float reinhardInverse(float x) {
+    float clamped = clamp(x, 0.0, 0.999);
     return clamped / (1.0 - clamped);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // OKLAB COLOR SPACE — perceptually uniform, hue-preserving saturation ops
+// Matrices adapted for Display P3 primaries (not sRGB) since ScreenCaptureKit
+// delivers extendedLinearDisplayP3. The LMS↔Lab rotation is unchanged.
 // ─────────────────────────────────────────────────────────────────────────────
 
 float3 linearToOklab(float3 c) {
-    float l = 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b;
-    float m = 0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b;
-    float s = 0.0883024619 * c.r + 0.2817188376 * c.g + 0.6299787005 * c.b;
+    // Display P3 linear → LMS
+    float l = 0.4813798544 * c.r + 0.4621183697 * c.g + 0.0565017758 * c.b;
+    float m = 0.2288319449 * c.r + 0.6532168128 * c.g + 0.1179512422 * c.b;
+    float s = 0.0839457557 * c.r + 0.2241652689 * c.g + 0.6918889754 * c.b;
     float l_ = pow(max(l, 0.0), 1.0 / 3.0);
     float m_ = pow(max(m, 0.0), 1.0 / 3.0);
     float s_ = pow(max(s, 0.0), 1.0 / 3.0);
+    // LMS cube root → Oklab (unchanged from standard Oklab)
     return float3(
         0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
         1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
@@ -46,13 +50,15 @@ float3 linearToOklab(float3 c) {
 }
 
 float3 oklabToLinear(float3 lab) {
+    // Oklab → LMS cube root (unchanged from standard Oklab)
     float l_ = lab.x + 0.3963377774 * lab.y + 0.2158037573 * lab.z;
     float m_ = lab.x - 0.1055613458 * lab.y - 0.0638541728 * lab.z;
     float s_ = lab.x - 0.0894841775 * lab.y - 1.2914855480 * lab.z;
+    // LMS → Display P3 linear
     return float3(
-        +4.0767416621 * l_*l_*l_ - 3.3077115913 * m_*m_*m_ + 0.2309699292 * s_*s_*s_,
-        -1.2684380046 * l_*l_*l_ + 2.6097574011 * m_*m_*m_ - 0.3413193965 * s_*s_*s_,
-        -0.0041960863 * l_*l_*l_ - 0.7034186147 * m_*m_*m_ + 1.7076147010 * s_*s_*s_
+        +3.1277689867 * l_*l_*l_ - 2.2571357955 * m_*m_*m_ + 0.1293668086 * s_*s_*s_,
+        -1.0910090474 * l_*l_*l_ + 2.4133317583 * m_*m_*m_ - 0.3223227107 * s_*s_*s_,
+        -0.0260108132 * l_*l_*l_ - 0.5080413257 * m_*m_*m_ + 1.5340521389 * s_*s_*s_
     );
 }
 
@@ -219,16 +225,6 @@ float3 parametricRolloff(float3 rgb, HDRParams params) {
         result += float3(shadowLift);
     }
 
-    if (params.saturationBoost > 0.0) {
-        float highlightMask = smoothstep(params.highlightThreshold, 1.0, lum);
-        if (highlightMask > 0.001) {
-            float3 lab = linearToOklab(max(result, float3(0.0)));
-            float chroma = length(lab.yz);
-            float2 hueDir = (chroma > 0.001) ? normalize(lab.yz) : float2(0.0);
-            lab.yz = hueDir * chroma * (1.0 + params.saturationBoost * highlightMask);
-            result = oklabToLinear(lab);
-        }
-    }
     return result;
 }
 
@@ -237,17 +233,21 @@ float3 parametricRolloff(float3 rgb, HDRParams params) {
 // ─────────────────────────────────────────────────────────────────────────────
 float3 gammaExpansion(float3 rgb, HDRParams params) {
     float gamma = 1.0 - (params.expansionIntensity * 0.25);
-    float3 expanded = pow(max(rgb, float3(0.0)), float3(gamma));
-    return expanded * params.edrTargetMultiplier * params.expansionIntensity;
+    float3 expanded = pow(max(rgb, float3(0.0)), float3(gamma)) * params.edrTargetMultiplier;
+    // mix: intensity=0 returns original, intensity=1 returns full expansion
+    return mix(rgb, expanded, params.expansionIntensity);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ALGORITHM 2: REINHARD INVERSE (FILMIC)
 // ─────────────────────────────────────────────────────────────────────────────
 float3 reinhardInverseExpand(float3 rgb, HDRParams params) {
-    float3 recovered = reinhardInverse(rgb);
-    float3 expanded = mix(rgb, recovered * params.edrTargetMultiplier * 0.5, params.expansionIntensity);
-    return expanded;
+    float lum = luminance(rgb);
+    float recoveredLum = reinhardInverse(lum);
+    float targetLum = mix(lum, recoveredLum * params.edrTargetMultiplier * 0.5, params.expansionIntensity);
+    // Scale RGB by luminance ratio (preserves hue)
+    float ratio = (lum > 0.001) ? (targetLum / lum) : 1.0;
+    return rgb * ratio;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -446,6 +446,21 @@ kernel void hdrExpand(
         case 4:  result = bt2446aExpand(rgb, params);                                        break;
         case 5:  result = pqBoostExpand(rgb, params);                                        break;
         default: result = pqBoostExpand(rgb, params);                                        break;
+    }
+
+    // ── Step 3b: Shared Oklab saturation compensation (all algorithms) ──
+    // HDR expansion desaturates highlights (Hunt effect). Compensate by boosting
+    // chroma in Oklab space, gated by a highlight mask derived from the SDR input.
+    if (params.saturationBoost > 0.0) {
+        float sdrLum = luminance(sdrInput);
+        float highlightMask = smoothstep(params.highlightThreshold, 1.0, sdrLum);
+        if (highlightMask > 0.001) {
+            float3 lab = linearToOklab(max(result, float3(0.0)));
+            float chroma = length(lab.yz);
+            float2 hueDir = (chroma > 0.001) ? normalize(lab.yz) : float2(0.0);
+            lab.yz = hueDir * chroma * (1.0 + params.saturationBoost * highlightMask);
+            result = oklabToLinear(lab);
+        }
     }
 
     // Blend back to original where UI is detected

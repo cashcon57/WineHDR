@@ -18,6 +18,7 @@
 		8A227FB3D76A1D954D9C7988 /* OverlayWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87E1BCEDC2B2EB758C804E1 /* OverlayWindowController.swift */; };
 		8A9AA0C931B9315F23FE634D /* CaptureOutputHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 274DAA3D47D1FE827415B048 /* CaptureOutputHandler.swift */; };
 		A144D6BE7E5B1C773B8976EB /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F96986166089D590140441CF /* MenuBarView.swift */; };
+		A793A9E7C7B7F56AEFC5D565 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40F2FBB81C2C009BAEC6783 /* UpdateChecker.swift */; };
 		B004D4909312563083571530 /* OverlayPositionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99CB6A28B720D38FF56077CA /* OverlayPositionTracker.swift */; };
 		B4AE68EB853D0299635FD1AB /* MetalOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A69D4E74B299D1556DFDB519 /* MetalOverlayView.swift */; };
 		B9303A0FC17C69A679944EB2 /* HDRShaderPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCF353754E966B8EA0BD181A /* HDRShaderPipeline.swift */; };
@@ -43,6 +44,7 @@
 		A69D4E74B299D1556DFDB519 /* MetalOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalOverlayView.swift; sourceTree = "<group>"; };
 		AE9B042AC04C33DC839DDC80 /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
 		B2720B76A23EB9981A33CD85 /* ShaderTypes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShaderTypes.h; sourceTree = "<group>"; };
+		B40F2FBB81C2C009BAEC6783 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		B87E1BCEDC2B2EB758C804E1 /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
 		C32DBDD5524B2A5FA99B3B37 /* WineHDRApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineHDRApp.swift; sourceTree = "<group>"; };
 		C54167234DAF63DC352D786C /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
@@ -92,6 +94,7 @@
 			children = (
 				80F6D4C648BA5D706E7BCA79 /* DisplayInfo.swift */,
 				A3ACFE9A18B590224C34E508 /* GlobalHotkey.swift */,
+				B40F2FBB81C2C009BAEC6783 /* UpdateChecker.swift */,
 				F5ED53A51A2AA1347720BC13 /* WindowTracker.swift */,
 			);
 			path = Utilities;
@@ -226,6 +229,7 @@
 				460B7E121E4FD05B727FCEA2 /* SettingsModel.swift in Sources */,
 				E95B1B3D562F46F98B910F53 /* SettingsView.swift in Sources */,
 				673B6EF2C4DC9A99C57F9439 /* SettingsWindowController.swift in Sources */,
+				A793A9E7C7B7F56AEFC5D565 /* UpdateChecker.swift in Sources */,
 				BA588BE7DF508EB30A31C24C /* WindowPicker.swift in Sources */,
 				3A67F78046FB53AB00ED2E64 /* WindowTracker.swift in Sources */,
 				856707C3E89AC31FAC1BB6A2 /* WineHDRApp.swift in Sources */,

@@ -13,11 +13,12 @@ class SettingsModel: ObservableObject {
     @Published var selectedWindowTitle: String = "No window selected"
 
     // MARK: - Shader Parameters (Advanced)
-    @Published var expansionIntensity: Float = 0.75
-    @Published var midtonesThreshold: Float = 0.60
-    @Published var highlightThreshold: Float = 0.85
-    @Published var edrTargetMultiplier: Float = 2.5
-    @Published var saturationBoost: Float = 0.10
+    // Defaults tuned for MacBook Pro 16" Liquid Retina XDR (EDR ~3.0-3.2)
+    @Published var expansionIntensity: Float = 0.70
+    @Published var midtonesThreshold: Float = 0.18   // 18% grey in linear — the photographic standard
+    @Published var highlightThreshold: Float = 0.75
+    @Published var edrTargetMultiplier: Float = 2.2   // Within sustained 1000-nit range
+    @Published var saturationBoost: Float = 0.15      // Hunt effect compensation
     @Published var preserveShadowDetail: Bool = true
     @Published var useLocalLuminance: Bool = false
     @Published var localSampleRadius: Int = 4
@@ -25,14 +26,14 @@ class SettingsModel: ObservableObject {
 
     // MARK: - Quality Features
     @Published var enableDithering: Bool = true
-    @Published var ditheringStrength: Float = 1.5
+    @Published var ditheringStrength: Float = 1.0
     @Published var enableDebanding: Bool = true
-    @Published var debandThreshold: Float = 0.04
-    @Published var debandRadius: Int = 8
-    @Published var debandGrain: Float = 0.02
+    @Published var debandThreshold: Float = 0.03
+    @Published var debandRadius: Int = 6
+    @Published var debandGrain: Float = 0.015
     @Published var enableUIProtection: Bool = true
-    @Published var uiBrightnessThreshold: Float = 0.90
-    @Published var uiVarianceThreshold: Float = 0.002
+    @Published var uiBrightnessThreshold: Float = 0.85
+    @Published var uiVarianceThreshold: Float = 0.003
 
     // MARK: - Display
     @Published var showPerformanceOverlay: Bool = false
@@ -95,23 +96,23 @@ class SettingsModel: ObservableObject {
         if defaults.object(forKey: "enableDithering") != nil {
             enableDithering = defaults.bool(forKey: "enableDithering")
             ditheringStrength = defaults.float(forKey: "ditheringStrength")
-            if ditheringStrength == 0 { ditheringStrength = 1.5 }
+            if ditheringStrength == 0 { ditheringStrength = 1.0 }
         }
         if defaults.object(forKey: "enableDebanding") != nil {
             enableDebanding = defaults.bool(forKey: "enableDebanding")
             debandThreshold = defaults.float(forKey: "debandThreshold")
             debandRadius = defaults.integer(forKey: "debandRadius")
             debandGrain = defaults.float(forKey: "debandGrain")
-            if debandThreshold == 0 { debandThreshold = 0.04 }
-            if debandRadius == 0 { debandRadius = 8 }
-            if debandGrain == 0 { debandGrain = 0.02 }
+            if debandThreshold == 0 { debandThreshold = 0.03 }
+            if debandRadius == 0 { debandRadius = 6 }
+            if debandGrain == 0 { debandGrain = 0.015 }
         }
         if defaults.object(forKey: "enableUIProtection") != nil {
             enableUIProtection = defaults.bool(forKey: "enableUIProtection")
             uiBrightnessThreshold = defaults.float(forKey: "uiBrightnessThreshold")
             uiVarianceThreshold = defaults.float(forKey: "uiVarianceThreshold")
-            if uiBrightnessThreshold == 0 { uiBrightnessThreshold = 0.90 }
-            if uiVarianceThreshold == 0 { uiVarianceThreshold = 0.002 }
+            if uiBrightnessThreshold == 0 { uiBrightnessThreshold = 0.85 }
+            if uiVarianceThreshold == 0 { uiVarianceThreshold = 0.003 }
         }
         if defaults.object(forKey: "isUniversalMode") != nil {
             isUniversalMode = defaults.bool(forKey: "isUniversalMode")
@@ -119,24 +120,24 @@ class SettingsModel: ObservableObject {
     }
 
     func resetToDefaults() {
-        expansionIntensity = 0.75
-        midtonesThreshold = 0.60
-        highlightThreshold = 0.85
-        edrTargetMultiplier = 2.5
-        saturationBoost = 0.10
+        expansionIntensity = 0.70
+        midtonesThreshold = 0.18
+        highlightThreshold = 0.75
+        edrTargetMultiplier = 2.2
+        saturationBoost = 0.15
         preserveShadowDetail = true
         useLocalLuminance = false
         localSampleRadius = 4
         algorithm = .pqBoost
         enableDithering = true
-        ditheringStrength = 1.5
+        ditheringStrength = 1.0
         enableDebanding = true
-        debandThreshold = 0.04
-        debandRadius = 8
-        debandGrain = 0.02
+        debandThreshold = 0.03
+        debandRadius = 6
+        debandGrain = 0.015
         enableUIProtection = true
-        uiBrightnessThreshold = 0.90
-        uiVarianceThreshold = 0.002
+        uiBrightnessThreshold = 0.85
+        uiVarianceThreshold = 0.003
         showPerformanceOverlay = false
         overlayOpacity = 1.0
         isUniversalMode = false

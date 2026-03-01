@@ -234,7 +234,7 @@ struct AboutTab: View {
                 .font(.title)
                 .fontWeight(.semibold)
 
-            Text("Version 1.1")
+            Text("Version \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")")
                 .font(.caption)
                 .foregroundColor(.secondary)
 

@@ -23,9 +23,9 @@ class OverlayWindowController: NSWindowController {
             defer: false
         )
 
-        // StatusWindow level (25): high enough to appear over fullscreen apps in their
-        // dedicated Space, but well below popovers (~101) so the settings menu stays usable.
-        window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.statusWindow)))
+        // CGShieldingWindowLevel: renders above fullscreen apps in their dedicated Space.
+        // This is the proven public API for fullscreen overlays (used by BrightIntosh etc.)
+        window.level = NSWindow.Level(rawValue: Int(CGShieldingWindowLevel()))
 
         window.backgroundColor = .clear
         window.isOpaque = false
@@ -39,18 +39,26 @@ class OverlayWindowController: NSWindowController {
         window.sharingType = .none
 
         // All spaces, fullscreen-compatible, hidden from Expose/Mission Control
-        // .canJoinAllSpaces: appear on every desktop/Space
-        // .fullScreenAuxiliary: appear alongside fullscreen apps in their Space
-        // .stationary: don't move when Spaces are reordered
-        // .ignoresCycle: don't show in Cmd+Tab or Mission Control
-        window.collectionBehavior = [
-            .canJoinAllSpaces,
-            .fullScreenAuxiliary,
-            .stationary,
-            .ignoresCycle
-        ]
+        if #available(macOS 13.0, *) {
+            window.collectionBehavior = [
+                .canJoinAllSpaces,
+                .fullScreenAuxiliary,
+                .stationary,
+                .ignoresCycle,
+                .canJoinAllApplications
+            ]
+        } else {
+            window.collectionBehavior = [
+                .canJoinAllSpaces,
+                .fullScreenAuxiliary,
+                .stationary,
+                .ignoresCycle
+            ]
+        }
         window.isReleasedWhenClosed = false
         window.animationBehavior = .none
+        // Critical: don't hide when app loses focus (always true for fullscreen games)
+        window.hidesOnDeactivate = false
 
         super.init(window: window)
 
